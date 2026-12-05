@@ -167,7 +167,17 @@ overrides:
 
 importers:
 
-  .: {}
+  .:
+    dependencies:
+      expo:
+        specifier: ~57.0.26
+        version: 57.0.26(b8223260028c652790d123c4a806b692)
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-native:
+        specifier: 0.86.3
+        version: 0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(react@19.2.3)(supports-color@8.1.1))(@react-native/metro-config@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1)
 
   apps/mobile:
     dependencies:
