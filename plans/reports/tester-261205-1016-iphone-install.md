@@ -4,7 +4,8 @@
 - Regenerated the mobile iOS project and installed CocoaPods dependencies. Xcode 27.0 built and signed Release `0.1.1 (2)` with its JavaScript bundle embedded. Code signature verification passed. Native dependencies and Hermes emitted build warnings.
 - The wired iPhone 16 Pro Max ran iOS 27.2.1. CoreDevice rejected installation because Developer Mode was disabled. The embedded profile did not include the connected phone. No Metro process was started.
 - After the owner enabled Developer Mode, Xcode found the phone over USB and reported that it needed to be unlocked to enable development services.
+- After the phone was unlocked, CoreDevice confirmed Developer Mode was enabled. Xcode automatic signing stopped with `No Accounts`. The existing profile covers the app and team, but no local profile for that app and team covers the connected iPhone. CoreDevice did not list GitLab Mobile among installed apps.
 
 ## Unresolved
 
-With the phone unlocked, target the connected iPhone with Xcode automatic signing and device registration. Verify installation, installed version, and launch on the phone.
+Sign in to an Apple Account for the existing development team in Xcode. Target the unlocked iPhone with automatic signing and device registration, then verify installation, installed version, and launch.
