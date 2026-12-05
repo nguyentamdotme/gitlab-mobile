@@ -15,7 +15,7 @@ import {
 import type { LucideIcon } from "lucide-react-native";
 import { ChevronRight, RefreshCw } from "lucide-react-native";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "expo-router/react-navigation";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useApp } from "../core/query/provider";
 import { safeError } from "../core/security/redaction";
