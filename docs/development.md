@@ -26,7 +26,7 @@ Integration cần Docker và port 55432 trống. Runner tạo PostgreSQL disposa
 
 ## Giao diện mobile
 
-Giao diện dùng nền tím pastel nhạt, card trắng và trạng thái có màu; chế độ tối vẫn theo lựa chọn trong Settings. Home ưu tiên pipeline lỗi gần đây ở các project đã ghim và MR cần review, sau đó là project ghim và issue được giao. Thẻ Home/CI chỉ lấy 5 pipeline gần nhất mỗi project; danh sách MR/issue trên Home lấy trang đầu. Mở Inbox hoặc project để xem và tải thêm. Số liệu đang tải hiện dấu ba chấm, lỗi từng nguồn hiển thị riêng và có thể thử lại. Giao diện không thay đổi quyền hoặc các bước xác nhận thao tác GitLab.
+Giao diện dùng nền tím pastel nhạt, card trắng và trạng thái có màu; chế độ tối vẫn theo lựa chọn trong Settings. Home ưu tiên pipeline lỗi gần đây ở các project đã ghim và MR cần review, sau đó là project ghim và issue được giao. Thẻ Home/CI chỉ lấy 5 pipeline gần nhất mỗi project; danh sách MR/issue trên Home lấy trang đầu. Mở Inbox hoặc project để xem và tải thêm. Số liệu đang tải hiện dấu ba chấm, lỗi từng nguồn hiển thị riêng và có thể thử lại. Giao diện không thay đổi quyền hoặc các bước xác nhận thao tác GitLab. Bộ chọn branch/tag mở trong modal gọn với tìm kiếm phía GitLab và phân trang; source/target của MR được chọn độc lập.
 
 ## Kết nối GitLab
 

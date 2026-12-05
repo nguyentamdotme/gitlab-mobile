@@ -38,10 +38,10 @@ Chọn iPhone vật lý của bạn trong danh sách. Script gọi Expo native b
 
 Cáp dùng để cài/debug native. Bản Debug còn cần iPhone truy cập Metro của Mac: thường dùng cùng Wi-Fi, cho phép Local Network khi iOS hỏi và cho phép kết nối qua firewall Mac. Cáp không tự bảo đảm iPhone truy cập được địa chỉ Metro. Mở app development build đã cài và chọn server của project trong dev client.
 
-Nếu đã có Metro đúng project ở 8081, build/install mà không tạo server thứ hai:
+Nếu đã có Metro đúng project ở 8081, build/install mà không tạo server thứ hai. Không kết hợp `--port` với `--no-bundler`; Expo CLI từ chối cặp tùy chọn này:
 
 ```bash
-pnpm --filter mobile exec expo run:ios --device --no-bundler --port 8081
+pnpm --filter mobile exec expo run:ios --device --no-bundler
 ```
 
 ## Build và cài bằng Xcode
@@ -100,7 +100,7 @@ Bắt đầu bằng đọc project/issue/pipeline trên sandbox. CI writes cần
 
 Push optional và mặc định chưa provision. Cấu hình native hiện tại bỏ APNs entitlement khi chưa có EAS project ID, phục vụ Personal Team local build. Chỉ bật push sau khi có signing/capability tương ứng theo [notification operations](notifications-operations.md). Log/artifact download cũng đang khóa đến khi native transport PoC đạt; hướng dẫn mở gate nằm trong [development](development.md#logartifact-transport-gate).
 
-Ghi model iPhone, iOS, Xcode và GitLab version khi kiểm thử theo [device checklist](verification-results.md#checklist-cho-lần-chạy-iphone). Chưa có xác nhận native build/device pass từ môi trường phát triển Linux này.
+Ghi model iPhone, iOS, Xcode và GitLab version khi kiểm thử theo [device checklist](verification-results.md#checklist-cho-lần-chạy-iphone). Phân biệt build/sign/install thành công với từng kiểm chứng hành vi trên thiết bị; ghi evidence trong `plans/reports/`.
 
 ## Khi gặp lỗi
 
