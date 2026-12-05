@@ -5,6 +5,7 @@
 - The wired iPhone 16 Pro Max ran iOS 27.2.1. CoreDevice rejected installation because Developer Mode was disabled. The embedded profile did not include the connected phone. No Metro process was started.
 - After the owner enabled Developer Mode, Xcode found the phone over USB and reported that it needed to be unlocked to enable development services.
 - After the phone was unlocked, CoreDevice confirmed Developer Mode was enabled. Xcode automatic signing stopped with `No Accounts`. The existing profile covers the app and team, but no local profile for that app and team covers the connected iPhone. CoreDevice did not list GitLab Mobile among installed apps.
+- The existing GitLab Mobile profile includes the iPhone XS Max among six devices. The requested switch to iPhone 16 Pro Max still requires Apple signing access. Disabling an old device in Apple Developer invalidates profiles that include it and does not free a device slot during the membership year. [Apple Developer device management](https://developer.apple.com/help/account/devices/disable-or-enable-a-device/)
 
 ## Unresolved
 
