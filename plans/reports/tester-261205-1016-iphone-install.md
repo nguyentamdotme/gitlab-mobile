@@ -13,6 +13,13 @@
 - Xcode built and signed Release `0.1.1 (2)`. The embedded profile includes the target iPhone 16 Pro Max and expires on December 12, 2026 at 05:44 UTC. Verified the application signature, matching profile entitlements, and the embedded JavaScript bundle.
 - CoreDevice installed the app over USB and reported the expected bundle identifier, version, and build. No Metro process was started. iOS denied the first launch with a signing or trust error.
 
+## iOS 27 startup crash
+
+- On retry, CoreDevice accepted the launch, but the app process exited immediately. Two device crash reports showed `SIGTRAP` in UIKit's `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption` on the main thread.
+- Enabled Expo SDK 57's `ios.enableSceneSupport` through `expo-build-properties`. CNG now generates the scene manifest and delegates React Native startup to Expo's scene delegate. The generated app retains the `gitlabmobile` URL scheme. [Expo SDK 57 configuration](https://docs.expo.dev/versions/v57.0.0/sdk/build-properties/#pluginconfigtypeios)
+- Frozen-lockfile install and `pnpm verify` passed, including 137 tests. Incremented the iOS build number to distinguish the repaired package from build 2 on the phone.
+- Built and signed Release `0.1.1 (3)`, installed it over build 2 using the same bundle identifier, and launched it on the iPhone 16 Pro Max. CoreDevice confirmed the process was running and a device screenshot showed the GitLab connection screen. No Metro process was used.
+
 ## Unresolved
 
-Confirm developer trust on the iPhone and verify launch. GitLab features were outside this installation check.
+Live GitLab login and features were outside this startup check.

@@ -9,7 +9,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: "automatic",
   icon: "./assets/gitlab-mobile-icon.png",
   ios: {
-    buildNumber: "2",
+    buildNumber: "3",
     bundleIdentifier:
       process.env.EXPO_PUBLIC_IOS_BUNDLE_ID || "org.tani.gitlabmobile",
     supportsTablet: true,
@@ -20,6 +20,7 @@ const config: ExpoConfig = {
   },
   android: { package: "org.tani.gitlabmobile", allowBackup: false },
   plugins: [
+    ["expo-build-properties", { ios: { enableSceneSupport: true } }],
     "expo-router",
     "expo-web-browser",
     ["expo-secure-store", { configureAndroidBackup: true }],

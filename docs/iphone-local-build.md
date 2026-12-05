@@ -72,6 +72,8 @@ Thay `com.yourname.gitlabmobile` bằng ID duy nhất của bạn. Giữ cùng b
 
 `ios/` và `android/` là output CNG bị gitignore. Native config bền vững nằm trong `app.config.ts` và plugins; chọn signing team trong Xcode là cấu hình local cho thiết bị. Prebuild `--clean` xóa project native sinh ra, gồm cả chỉnh signing local; chỉ dùng khi chủ động regenerate và chọn team lại. Sau khi đổi native dependency/plugin/config, prebuild và rebuild, không chỉ reload JS.
 
+Để mở trên iOS 27, app build bằng iOS 27 SDK phải dùng vòng đời `UIScene`. [Cấu hình Expo](../apps/mobile/app.config.ts) bật tùy chọn này cho SDK 57. Chạy lại prebuild nếu workspace iOS được tạo trước khi có cấu hình này.
+
 ## Start app khi làm việc hằng ngày
 
 Sau khi development build đã được cài, đổi TypeScript/React thường chỉ cần Metro:
