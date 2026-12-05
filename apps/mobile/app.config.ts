@@ -3,12 +3,13 @@ import type { ExpoConfig } from "expo/config";
 const config: ExpoConfig = {
   name: "GitLab Mobile",
   slug: "gitlab-mobile",
-  version: "0.1.0",
+  version: "0.1.1",
   scheme: "gitlabmobile",
   orientation: "default",
   userInterfaceStyle: "automatic",
-  icon: "./assets/icon.png",
+  icon: "./assets/gitlab-mobile-icon.png",
   ios: {
+    buildNumber: "2",
     bundleIdentifier:
       process.env.EXPO_PUBLIC_IOS_BUNDLE_ID || "org.tani.gitlabmobile",
     supportsTablet: true,
