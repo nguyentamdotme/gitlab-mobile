@@ -146,19 +146,19 @@ export class GitLabApi {
       signal,
     );
   }
-  branches(project: number, page = 1, signal?: AbortSignal) {
+  branches(project: number, page = 1, signal?: AbortSignal, search?: string) {
     return this.list(
       `${projectPath(project)}/repository/branches`,
       branchSchema,
-      { page },
+      { page, search: search || undefined },
       signal,
     );
   }
-  tags(project: number, page = 1, signal?: AbortSignal) {
+  tags(project: number, page = 1, signal?: AbortSignal, search?: string) {
     return this.list(
       `${projectPath(project)}/repository/tags`,
       branchSchema,
-      { page },
+      { page, search: search || undefined },
       signal,
     );
   }
