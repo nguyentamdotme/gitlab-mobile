@@ -137,7 +137,11 @@ export default function ResourceList() {
         </>
       }
       renderItem={(item) => {
-        const id = Number(item.iid || item.id);
+        const id = Number(
+          resource === "issues" || resource === "merge-requests"
+            ? item.iid
+            : item.id,
+        );
         const title =
           resource === "pipelines"
             ? `Pipeline #${id} · ${String(item.ref || "")}`

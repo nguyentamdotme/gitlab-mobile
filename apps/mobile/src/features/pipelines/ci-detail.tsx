@@ -168,7 +168,17 @@ export function PipelineDetail({
           />
         </>
       )}
+      {query.error && (
+        <ErrorNotice error={query.error} retry={() => void query.refetch()} />
+      )}
       <SectionHeading title="Stages và jobs" />
+      {jobs.isPending && <Copy>Đang tải jobs…</Copy>}
+      {jobs.error && (
+        <ErrorNotice error={jobs.error} retry={() => void jobs.refetch()} />
+      )}
+      {jobs.isSuccess && jobs.data.items.length === 0 && (
+        <Copy>Không có jobs trên trang này.</Copy>
+      )}
       <Button
         title={includeRetried ? "Ẩn jobs đã retry" : "Hiện jobs đã retry"}
         onPress={() => {
@@ -199,6 +209,12 @@ export function PipelineDetail({
         />
       )}
       <SectionHeading title="Downstream" />
+      {bridges.error && (
+        <ErrorNotice
+          error={bridges.error}
+          retry={() => void bridges.refetch()}
+        />
+      )}
       {bridges.data?.items.map((bridge) => (
         <Card key={bridge.id}>
           <Copy>
@@ -231,6 +247,9 @@ export function PipelineDetail({
         />
       )}
       <SectionHeading title="JUnit reports" />
+      {report.error && (
+        <ErrorNotice error={report.error} retry={() => void report.refetch()} />
+      )}
       <Copy>
         {report.data?.total
           ? JSON.stringify(report.data.total, null, 2)
@@ -242,6 +261,12 @@ export function PipelineDetail({
       />
       {showReport && (
         <>
+          {detailedReport.error && (
+            <ErrorNotice
+              error={detailedReport.error}
+              retry={() => void detailedReport.refetch()}
+            />
+          )}
           <Copy mono>{JSON.stringify(detailedReport.data, null, 2)}</Copy>
           <Button
             title="Trang tests trước"
@@ -254,22 +279,7 @@ export function PipelineDetail({
           />
         </>
       )}
-      {[
-        query.error,
-        jobs.error,
-        bridges.error,
-        report.error,
-        detailedReport.error,
-        mutation.error,
-      ]
-        .filter(Boolean)
-        .map((error, index) => (
-          <ErrorNotice
-            key={index}
-            error={error}
-            retry={() => void query.refetch()}
-          />
-        ))}
+      {!!mutation.error && <ErrorNotice error={mutation.error} />}
     </Body>
   );
 }
@@ -529,15 +539,19 @@ export function JobDetail({
                 }
               />
             )}
-            {[jobQuery.error, trace.error, mutation.error]
-              .filter(Boolean)
-              .map((error, index) => (
-                <ErrorNotice
-                  key={index}
-                  error={error}
-                  retry={() => void jobQuery.refetch()}
-                />
-              ))}
+            {jobQuery.error && (
+              <ErrorNotice
+                error={jobQuery.error}
+                retry={() => void jobQuery.refetch()}
+              />
+            )}
+            {viewTrace && trace.error && (
+              <ErrorNotice
+                error={trace.error}
+                retry={() => void trace.refetch()}
+              />
+            )}
+            {!!mutation.error && <ErrorNotice error={mutation.error} />}
           </>
         }
       />
